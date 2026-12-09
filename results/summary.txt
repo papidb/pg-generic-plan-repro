@@ -1,0 +1,28 @@
+
+Buffers = shared hit + shared read for one EXECUTE (8 kB pages).
+       stage        |            case            |   plan_mode   | buffers |  bytes  | rows | exec_ms | est_cost |              index_used               |                      nodes                       
+--------------------+----------------------------+---------------+---------+---------+------+---------+----------+---------------------------------------+--------------------------------------------------
+ a_partial          | 600 entities, literal type | force_generic |   19432 | 152 MB  | 5000 |    6.23 |  1421.87 | events_vehicle_unmatched_idx          | Index Scan, Limit, Sort
+ a_partial          | 600 entities               | force_custom  |   19432 | 152 MB  | 5000 |    8.00 |  9273.50 | events_vehicle_unmatched_idx          | Index Scan, Limit, Sort
+ a_partial          | 600 entities               | force_generic |    6354 | 50 MB   | 5000 |    6.32 |  4202.24 | events_unmatched_idx                  | Bitmap Heap Scan, Bitmap Index Scan, Limit, Sort
+ a_partial          | 30 entities                | force_custom  |     949 | 7592 kB |  917 |    0.29 |   806.05 | events_vehicle_unmatched_idx          | Index Scan, Limit, Sort
+ a_partial          | 30 entities                | force_generic |    1228 | 9824 kB |  917 |    0.44 |  4202.24 | events_unmatched_idx                  | Bitmap Heap Scan, Bitmap Index Scan, Limit, Sort
+ b_partial_covering | 600 entities, literal type | force_generic |    1482 | 12 MB   | 5000 |    3.52 |    74.77 | events_vehicle_unmatched_covering_idx | Index Only Scan, Limit, Sort
+ b_partial_covering | 600 entities               | force_custom  |    1482 | 12 MB   | 5000 |    3.28 |  1572.05 | events_vehicle_unmatched_covering_idx | Index Only Scan, Limit, Sort
+ b_partial_covering | 600 entities               | force_generic |    6354 | 50 MB   | 5000 |    7.29 |  4202.24 | events_unmatched_idx                  | Bitmap Heap Scan, Bitmap Index Scan, Limit, Sort
+ b_partial_covering | 30 entities                | force_custom  |      79 | 632 kB  |  917 |    0.18 |   146.72 | events_vehicle_unmatched_covering_idx | Index Only Scan, Limit, Sort
+ b_partial_covering | 30 entities                | force_generic |    1228 | 9824 kB |  917 |    0.43 |  4202.24 | events_unmatched_idx                  | Bitmap Heap Scan, Bitmap Index Scan, Limit, Sort
+ c_fifo             | 600 entities, literal type | force_generic |      45 | 360 kB  | 5000 |    2.41 |   190.25 | events_unmatched_fifo_idx             | Index Only Scan, Limit
+ c_fifo             | 600 entities               | force_custom  |      45 | 360 kB  | 5000 |    0.51 |   271.56 | events_unmatched_fifo_idx             | Index Only Scan, Limit
+ c_fifo             | 600 entities               | force_generic |      45 | 360 kB  | 5000 |    2.58 |    74.80 | events_unmatched_fifo_idx             | Index Only Scan, Limit
+ c_fifo             | 30 entities                | force_custom  |     159 | 1272 kB |  917 |    0.90 |   270.13 | events_unmatched_fifo_idx             | Index Only Scan, Limit
+ c_fifo             | 30 entities                | force_generic |     159 | 1272 kB |  917 |    1.47 |    74.80 | events_unmatched_fifo_idx             | Index Only Scan, Limit
+
+
+plan_cache_mode = auto, 10 runs of the 600-entity case:
+       stage        | generic_plans | custom_plans 
+--------------------+---------------+--------------
+ a_partial          |             5 |            5
+ b_partial_covering |             0 |           10
+ c_fifo             |             5 |            5
+

@@ -1,0 +1,10 @@
+ setseed 
+---------
+ 
+(1 row)
+
+ rows_loaded | heap_size | unmatched_vehicle_rows_48h 
+-------------+-----------+----------------------------
+    10000000 | 1193 MB   |                      18950
+(1 row)
+
